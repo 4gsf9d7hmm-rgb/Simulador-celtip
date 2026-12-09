@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador CELPIP CLB 9</title>
+<meta name="claude:search" content="Simulador de estudos para o exame de inglês CELPIP-General, nível CLB 9. O usuário treina frases e gramática com repetição espaçada e escreve redações com cronômetro, depois vê o resultado em abas de análise. Visual em tema escuro ou claro, parecido com simuladores financeiros online.">
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#170b0d;--pn:#231214;--in:#2f191c;--ink:#f6ecec;--so:#b79ea0;--ac:#e03a3e;--ac2:#c22b2f;--ln:#432529;--ok:#4cc38a;--no:#f0a04b;--h1:#5a0f14;--h2:#9b1c22}
+[data-theme=light]{--bg:#faf6f5;--pn:#fff;--in:#f6eded;--ink:#2b1517;--so:#7a6264;--ac:#c8102e;--ac2:#a50d26;--ln:#ecdcdc;--ok:#2f9d6b;--no:#b45309;--h1:#b30f27;--h2:#e0373d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 20px;background:var(--h1);color:#fff;font-size:.85rem}
+.top a{color:#ffc46b}.top span{opacity:.75}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;text-align:center;padding:34px 20px 30px;position:relative}
+.pill{position:absolute;left:16px;top:14px;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:99px;font-weight:800;font-size:.85rem}
+.th{position:absolute;right:16px;top:14px;border:0;background:rgba(255,255,255,.18);color:#fff;font:700 .85rem Nunito;padding:8px 16px;border-radius:99px;cursor:pointer}
+.hero h1{margin:26px 0 4px;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800}
+.hero p{margin:0;letter-spacing:.14em;font-size:.9rem;opacity:.9}
+.bd{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.bd b{padding:7px 16px;border-radius:99px;font-size:.88rem;color:#fff}
+.b1{background:#fff;color:#b30f27!important}.b2{background:rgba(255,255,255,.22)}.b3{background:rgba(0,0,0,.28)}.b4{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4)}
+.wrap{max-width:1180px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:minmax(290px,400px) 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:22px;padding:22px}
+.pn h2{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--ln);font-size:.95rem;letter-spacing:.12em;color:var(--ac)}
+.lb{display:block;margin:16px 0 7px;font-weight:800;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase}
+.seg{display:flex;background:var(--bg);padding:4px;border-radius:14px;gap:4px}
+.seg button{flex:1;border:0;background:none;color:var(--so);font:800 .9rem Nunito;padding:11px 6px;border-radius:11px;cursor:pointer}
+.seg button.on{background:var(--ac);color:#fff}
+.seg.big button{padding:16px 8px}
+.stp{display:flex;align-items:center;justify-content:space-between;background:var(--in);border-radius:14px;padding:6px}
+.stp button{width:40px;height:40px;border:0;border-radius:11px;background:var(--pn);color:var(--ac);font:800 1.3rem Nunito;cursor:pointer}
+.stp b{font-size:1.2rem}
+.hint{color:var(--so);font-size:.88rem;margin:6px 0 0}
+.go{width:100%;margin-top:22px;border:0;border-radius:16px;background:var(--ac);color:#fff;font:800 1.05rem Nunito;letter-spacing:.08em;padding:16px;cursor:pointer}
+.go:hover{background:var(--ac2)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#res{min-height:420px}
+.empty{text-align:center;padding:90px 10px;color:var(--so)}
+.empty i{font-size:3rem;font-style:normal}.empty h3{margin:8px 0 4px;color:var(--ink);font-weight:600}
+.empty b{color:var(--ink)}
+.tag{background:var(--in);padding:3px 12px;border-radius:99px;font-size:.82rem;font-weight:800;color:var(--ac)}
+.q{font-size:1.2rem;font-weight:700;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border:2px solid var(--ln);border-radius:14px;background:var(--in);color:var(--ink);font:700 1rem Nunito;cursor:pointer}
+.opt:hover{border-color:var(--ac)}.opt.ok{border-color:var(--ok)}.opt.no{border-color:var(--no)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border-radius:14px}
+.ans{border:2px dashed var(--ln)}.pool{background:var(--in)}
+.chip{border:0;background:var(--pn);color:var(--ink);padding:8px 14px;border-radius:11px;font:700 1rem Nunito;cursor:pointer;border:1px solid var(--ln)}
+.fb{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--in);border-left:4px solid var(--ok)}
+.fb.bad{border-color:var(--no)}
+.btn{border:0;background:var(--ac);color:#fff;font:800 .95rem Nunito;padding:12px 24px;border-radius:99px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bar{height:8px;background:var(--in);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+textarea{width:100%;min-height:260px;margin-top:10px;padding:14px;border-radius:14px;border:2px solid var(--ln);background:var(--in);color:var(--ink);font:1.05rem/1.7 Nunito;resize:vertical}
+.timer{font-size:1.6rem;font-weight:800;color:var(--ac)}
+.good{color:var(--ok)}.warn{color:var(--no)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0}
+.tabs button{flex:none;border:0;background:var(--in);color:var(--so);font:800 .88rem Nunito;padding:9px 16px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.cd{background:var(--in);border-radius:16px;padding:14px}.cd b{display:block;font-size:1.7rem;line-height:1.2}.cd span{color:var(--so);font-size:.85rem}
+.it{padding:10px 0;border-top:1px solid var(--ln)}
+label.ck{display:flex;gap:10px;padding:5px 0;cursor:pointer}label.ck input{width:18px;height:18px;margin-top:5px;accent-color:var(--ac)}
+.ph{display:block;width:100%;text-align:left;border:0;background:var(--in);color:var(--ink);margin:6px 0;padding:10px 14px;border-radius:12px;font:600 .95rem Nunito;cursor:pointer}
+.ev{display:flex;gap:8px;align-items:flex-end;height:130px;margin-top:10px}
+.ev div{flex:1;text-align:center;font-size:.75rem;color:var(--so)}.ev i{display:block;background:var(--ac);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:4px}
+[hidden]{display:none!important}
+.pill{border:0;color:#fff;cursor:pointer;font-family:Nunito}
+.authbox{max-width:480px;margin:26px auto;padding:0 18px}
+.in{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--in);color:var(--ink);font:600 1rem Nunito}
+.msg{min-height:1.4em;margin:12px 0 0;font-weight:700;color:var(--no)}.msg.ok{color:var(--ok)}
+.lnk{background:none;border:0;color:var(--ac);font:700 .9rem Nunito;cursor:pointer;padding:10px 0}
+.note{background:var(--in);border-radius:12px;padding:10px 14px;font-size:.85rem;color:var(--so);margin:12px 0 0}
+.dw{position:fixed;inset:0;background:rgba(5,10,25,.55);z-index:9;display:flex;align-items:flex-start;padding:14px}
+.dp{width:min(380px,100%);max-height:calc(100vh - 28px);overflow:auto;background:linear-gradient(160deg,var(--h1),var(--h2));color:#fff;border-radius:24px;padding:22px}
+.dp h3{margin:0}.dp small{opacity:.8;letter-spacing:.1em;font-size:.72rem;font-weight:800;display:block;margin:16px 0 6px}
+.dl{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:800 .98rem Nunito;cursor:pointer}
+.dl span{display:block;font-weight:600;font-size:.8rem;opacity:.8}.dl.gold{color:#ffd77a}
+.dp .in{margin:6px 0;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;z-index:10;max-width:90vw}
+.btn.ghost{background:var(--in);color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:default}
+.qpage{max-width:820px;margin:0 auto;padding:16px 18px 60px}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.qpage #res{min-height:0}
+.nav{margin-top:20px}
+.gram{background:var(--in);border-radius:16px;padding:14px 16px;margin-top:14px;border-left:4px solid var(--ac)}
+.gram p{margin:8px 0 0}
+footer{text-align:center;color:var(--so);font-size:.85rem;padding:10px 20px 40px;max-width:1180px;margin:auto}
+</style>
+</head>
+<body>
+<div class="top"><div><b>Simulador CELPIP</b> · treine à vontade, gratuito · seu progresso fica salvo neste aparelho</div><span>Ferramenta independente · não vinculada ao CELPIP</span></div>
+<header class="hero">
+  <button class="pill" id="pill" aria-label="Menu">🍁 MENU</button>
+  <button class="th" id="th">Claro</button>
+  <h1>🍁 Simulador CELPIP CLB 9</h1>
+  <p>FRASES · REDAÇÃO · REPETIÇÃO ESPAÇADA</p>
+  <div class="bd"><b class="b1">✔ Questões originais</b><b class="b2">⏱ Cronômetro de prova</b><b class="b3">🔁 Revisão espaçada</b><b class="b4">📊 6 abas de análise</b></div>
+</header>
+<section id="auth" class="authbox" hidden></section>
+<div class="wrap" id="app" hidden>
+  <section class="pn" id="cfg">
+    <h2>CONFIGURAR SIMULADO</h2>
+    <span class="lb">Foco do treino *</span>
+    <div class="seg" data-k="f"><button data-v="g" class="on">Frases</button><button data-v="w">Redação</button><button data-v="a">Completo</button></div>
+    <span class="lb">Tipo de questão de frase</span>
+    <div class="seg" data-k="t"><button data-v="x" class="on">Misto</button><button data-v="m">Escolher</button><button data-v="o">Montar</button></div>
+    <span class="lb">Como deseja estudar? *</span>
+    <div class="seg big" data-k="m"><button data-v="d" class="on">🔁 Revisão do dia</button><button data-v="l">🎲 Rodada livre</button></div>
+    <p class="hint" id="hint">Prioriza o que venceu hoje e completa com questões novas.</p>
+    <span class="lb">Questões de frase</span>
+    <div class="stp"><button data-s="n-1">−</button><b id="vn">10</b><button data-s="n+1">+</button></div>
+    <span class="lb">Tarefa de redação (1 = e-mail, 2 = opinião)</span>
+    <div class="stp"><button data-s="k-1">−</button><b id="vk">1</b><button data-s="k+1">+</button></div>
+    <button class="go" id="go">SIMULAR</button>
+  </section>
+  <section class="pn" id="res"></section>
+</div>
+<section id="qpage" class="qpage" hidden><div class="qh"><button class="btn ghost" id="qexit">← Sair</button><b>🍁 Simulado CELPIP</b><span id="qn" class="hint"></span></div><div id="qbody"></div></section>
+<div class="dw" id="dw" hidden><div class="dp" id="dp"></div></div><div id="toast" class="toast" hidden></div>
+<footer>Questões originais no formato CELPIP-General · não são questões oficiais · o resultado é um indicador de treino, não uma nota oficial.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* DADOS: [pergunta, correta, errada1, errada2, errada3, explicação] */
+const M=[
+['If I ___ about the delay earlier, I would have rebooked my flight.','had known','knew','have known','would know','Verbo · 3º condicional (situação irreal no passado)','Use if + past perfect (had + particípio) na condição e would have + particípio no resultado. Serve para falar do que NÃO aconteceu no passado. "Knew" seria o 2º condicional (presente irreal) e "have known" não funciona depois de if.','If I had known, I would have called you.'],
+['Not only ___ the report late, but it also contained errors.','was','is being','did','has','Verbo · inversão depois de "Not only"','Quando a frase começa com "Not only", o verbo be ou o auxiliar vem ANTES do sujeito: Not only was the report late. É um recurso formal que eleva o nível da redação.','Not only is the service slow, but it is also expensive.'],
+['I look forward to ___ from you soon.','hearing','hear','have heard','be hearing','Verbo · "to" como preposição + -ing','Em "look forward to", o "to" é preposição, não parte do infinitivo. Por isso o verbo seguinte leva -ing. O mesmo vale para be used to, object to e in addition to.','I look forward to meeting you.'],
+['Neither the manager nor the employees ___ aware of the change.','were','was','is','been','Concordância · neither...nor','Com neither...nor (e either...or), o verbo concorda com o sujeito mais PRÓXIMO dele. Aqui o mais próximo é "employees" (plural), então were.','Neither the employees nor the manager was aware.'],
+['I would appreciate it if you ___ me the details by Friday.','could send','will send','send','are sending','Pedido formal · would appreciate it if + could','Para pedir algo com educação em e-mails, use would appreciate it if + sujeito + could/would + verbo base. Will ou presente simples soam diretos demais.','I would appreciate it if you could reply by Monday.'],
+['She suggested that he ___ a doctor.','see','sees','saw','seeing','Verbo · subjuntivo depois de suggest','Depois de suggest, recommend, insist, demand e request, o verbo da oração com that fica na forma base: sem -s e sem marca de tempo. Por isso "that he see", e não "sees".','The doctor recommended that she rest.'],
+['By the time you arrive, we ___ the meeting.','will have finished','will finish','finished','are finishing','Verbo · future perfect','Use will have + particípio para uma ação que estará CONCLUÍDA antes de um momento no futuro. Esse momento é marcado por By the time + presente simples (you arrive).','By next year, I will have passed the exam.'],
+['The number of applicants ___ increased this year.','has','have','are','were','Concordância · the number of / a number of','"The number of" fala do número em si, então o sujeito é singular (has). "A number of" significa "vários" e leva verbo no plural (have).','A number of applicants have complained.'],
+['I am writing ___ the recent changes to the bus schedule.','regarding','regard','regards to','about to','Preposição · regarding / with regard to','"Regarding" é uma preposição formal que significa "a respeito de". Não existe "regards to". A forma longa correta é "with regard to" (regard no singular).','I am writing with regard to your invoice.'],
+['___ tired, she finished the project on time.','Despite being','Despite she was','Although being','In spite she was','Conectivo · despite + -ing','Despite e in spite of pedem substantivo ou verbo com -ing, nunca sujeito + verbo. Although funciona ao contrário: exige sujeito + verbo (Although she was tired).','Despite the rain, we went out.'],
+['The apartment, ___ rent is high, is near the station.','whose','which','that','who','Pronome relativo · whose (posse)','"Whose" liga um substantivo ao seu possuidor: the apartment whose rent = o apartamento CUJO aluguel. Which, that e who não indicam posse.','She is the author whose book won the prize.'],
+['It is essential that every resident ___ the rules.','follow','follows','followed','following','Verbo · subjuntivo depois de adjetivo de urgência','Depois de adjetivos como essential, vital, important e necessary, a oração com that usa o verbo na forma base, sem -s: It is essential that every resident follow the rules.','It is important that he be on time.'],
+['Rarely ___ such a helpful neighbour.','have I met','I have met','did I met','I met','Inversão · advérbios negativos','Advérbios negativos no começo da frase (rarely, seldom, never, hardly) invertem auxiliar e sujeito: Rarely have I met. Não se diz "Rarely I have met". Estrutura formal e forte para redação.','Never have I seen such a view.'],
+['I have lived in this city ___ 2019.','since','for','from','during','Preposição de tempo · since vs for','Since marca o PONTO de início (since 2019, since Monday). For marca a DURAÇÃO (for five years). Os dois aparecem com o present perfect.','I have worked here for three years.']];
+const O=[
+['I am writing to complain about the noise in the building.','Estrutura · abertura de e-mail','I am writing to + verbo base apresenta o objetivo logo na primeira frase. "Complain about" pede preposição about + substantivo (the noise), e o local (in the building) fecha a frase.'],
+['I would be grateful if you could look into this matter.','Pedido formal · would be grateful if + could','Mesma lógica de would appreciate it if: condição com could + verbo base. "Look into" é um phrasal verb que significa investigar ou analisar.'],
+['Not only is the service slow, but it is also expensive.','Inversão · Not only...but also','Depois de Not only, o verbo (is) vem antes do sujeito (the service). Na segunda parte (but it is also expensive) a ordem volta ao normal.'],
+['Although it was raining, we decided to go for a walk.','Conectivo · although + sujeito + verbo','Although introduz contraste e exige sujeito + verbo (it was raining). Quando abre a frase, vem seguido de vírgula. Não use "but" junto com although.'],
+['I strongly believe that public transport should be free.','Opinião · advérbio + verbo + that','O advérbio de intensidade (strongly) vem ANTES do verbo (believe). That introduz a opinião, e should expressa recomendação.'],
+['Please let me know if you need any further information.','Verbo · let + objeto + verbo base','Depois de "let me", o verbo fica na forma base (know). Depois de if, usa-se o presente simples (you need), nunca will. "Any" aparece em condições e negações.'],
+['If I had more time, I would volunteer at the shelter.','Verbo · 2º condicional (presente irreal)','If + passado simples (had) e would + verbo base. Fala de uma situação imaginária no presente. Compare com o 3º condicional (had known / would have).'],
+['The main reason I prefer Option B is that it is cheaper.','Estrutura · the reason ... is that','Depois de "The main reason ... is", use that + oração completa (it is cheaper). O pronome relativo pode ser omitido depois de reason (the reason I prefer). "Cheaper" é o comparativo curto de cheap.'],
+['I look forward to hearing from you at your earliest convenience.','Fechamento · look forward to + -ing','O "to" é preposição, então o verbo leva -ing (hearing). "At your earliest convenience" é uma fórmula formal para "assim que puder".'],
+['Having considered both options, I would choose the first one.','Verbo · particípio perfeito (Having + particípio)','"Having considered" indica uma ação anterior à da oração principal, com o mesmo sujeito (I). Dá fluidez e formalidade à redação.']];
+const G=M.map((m,i)=>({id:'m'+i,t:'m',q:m[0],o:m.slice(1,5),tp:m[5],e:m[6],ex:m[7]})).concat(O.map((m,i)=>({id:'o'+i,t:'o',s:m[0],tp:m[1],e:m[2]})));
+const W=[
+{n:1,m:1620,p:'Seu vizinho tem um cachorro que late a noite toda. Escreva um e-mail a ele: explique o problema, como ele afeta você e sugira uma solução.'},
+{n:1,m:1620,p:'Você comprou um notebook online e ele chegou danificado. Escreva ao atendimento ao cliente descrevendo o problema e o que você quer que seja feito.'},
+{n:1,m:1620,p:'A cidade planeja fechar uma biblioteca do bairro. Escreva ao vereador expressando suas preocupações e sugerindo alternativas.'},
+{n:2,m:1560,p:'Sua empresa vai escolher entre semana de quatro dias e horário flexível. Qual você prefere? Explique com motivos e exemplos.'},
+{n:2,m:1560,p:'A prefeitura pode construir um novo parque ou melhorar o transporte público. Qual opção você prefere e por quê?'}];
+const PH=[['Abrir',['I am writing to inquire about…','I am writing regarding…','I would like to bring to your attention…']],['Pedir ou sugerir',['I would appreciate it if you could…','Would it be possible to…?','I would suggest that we…']],['Opinar',['In my opinion, Option A is the better choice.','The main advantage of… is that…','From my own experience,…']],['Conectar',['Moreover, / Furthermore,','However, / Nevertheless,','Therefore, / Consequently,','Although…, … / Despite…,…']],['Fechar',['I look forward to hearing from you.','Thank you for your time and consideration.','For all these reasons, I believe…']]];
+const CK=['150 a 200 palavras','Objetivo claro na 1ª frase','3 ou 4 parágrafos','Tom certo do começo ao fim','3 ou mais frases complexas (although, if, which)','Conectores variados','Exemplo ou detalhe concreto','Fechamento com ação ou conclusão','Revisei concordância, tempos verbais e artigos'];
+const PLAN=['Dia leve: revisão + 20 min de leitura e áudio em inglês','E-mail (Tarefa 1)','Opinião (Tarefa 2)','E-mail (Tarefa 1)','Opinião (Tarefa 2)','Reescreva um rascunho antigo','Simulado completo (Tarefa 1 e 2)'];
+
+/* ESTADO */
+let S={box:{},due:{},days:{},drafts:[],th:'dark'},UID=null,USER=null;
+const save=()=>{if(!UID)return;try{localStorage.setItem('clb9u_'+UID,JSON.stringify(S))}catch(e){}pushD()};
+const $=s=>document.querySelector(s);
+const ds=(d=new Date())=>d.toLocaleDateString('en-CA');
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=()=>S.days[ds()]||(S.days[ds()]={done:0,ok:0,words:0});
+const isDue=g=>S.due[g.id]&&S.due[g.id]<=ds();
+const INT=[1,2,4,8,16];
+function streak(){let n=0,d=new Date();const a=x=>S.days[ds(x)]&&(S.days[ds(x)].done||S.days[ds(x)].words);if(!a(d))d.setDate(d.getDate()-1);while(a(d)){n++;d.setDate(d.getDate()-1)}return n}
+function head(){$('#pill').textContent=USER?'🍁 '+USER.nome.split(' ')[0]+' · 🔥 '+streak()+' dias':'🍁 MENU'}
+function theme(){document.documentElement.dataset.theme=S.th;$('#th').textContent=S.th==='dark'?'Claro':'Escuro'}
+$('#th').onclick=()=>{S.th=S.th==='dark'?'light':'dark';save();theme()};
+theme();head();
+
+/* CONFIG */
+const cfg={f:'g',t:'x',m:'d',n:10,k:1};
+$('#cfg').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){const k=b.parentNode.dataset.k;cfg[k]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    if(k==='m')$('#hint').textContent=cfg.m==='d'?'Prioriza o que venceu hoje e completa com questões novas.':'Sorteia questões de todo o banco, sem seguir a agenda de revisão.'}
+  if(b.dataset.s){const[k,v]=b.dataset.s.split(/(?=[+-])/);const lim=k==='n'?[5,24]:[1,2];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+ +v));$('#v'+k).textContent=cfg[k]}};
+$('#go').onclick=start;
+
+/* SIMULADO */
+let sim,cur,ord,lock,tid;const R=$('#res');
+function empty(){R.innerHTML='<div class="empty"><i>📊</i><h3>Preencha os dados e clique em <b>SIMULAR</b></h3><p>O simulado abre em uma página própria, com explicação gramatical de cada questão.</p></div>'}
+empty();
+function openQuiz(){['.top','.hero'].forEach(q=>$(q).hidden=true);$('#app').hidden=true;$('#qpage').hidden=false;$('#qbody').appendChild(R);try{history.pushState({q:1},'','#simulado')}catch(e){}window.scrollTo(0,0)}
+function closeQuiz(){clearInterval(tid);$('#qpage').hidden=true;['.top','.hero'].forEach(q=>$(q).hidden=false);$('#app').hidden=false;$('#app').appendChild(R);empty();head();window.scrollTo(0,0)}
+function leave(){if(location.hash==='#simulado')history.back();else closeQuiz()}
+addEventListener('popstate',()=>{if(!$('#qpage').hidden)closeQuiz()});
+$('#qexit').onclick=leave;
+function start(){clearInterval(tid);sim={res:[],i:0,essay:null,red:{}};
+  if(cfg.f!=='w'){const pool=G.filter(g=>cfg.t==='x'||g.t===cfg.t);
+    sim.Q=(cfg.m==='d'?shuf(pool.filter(isDue)).concat(shuf(pool.filter(g=>!S.due[g.id])),shuf(pool.filter(g=>S.due[g.id]&&!isDue(g)))):shuf(pool)).slice(0,cfg.n)}else sim.Q=[];
+  openQuiz();next()}
+function next(){window.scrollTo(0,0);if(sim.i<sim.Q.length)showQ();else if(cfg.f!=='g'&&!sim.essay){$('#qn').textContent='Redação';showW()}else{$('#qn').textContent='Resultado';showRes()}}
+function showQ(){const i=sim.i,g=cur=sim.Q[i],r=sim.res[i];lock=!!r&&!sim.red[i];ord=null;
+  $('#qn').textContent='Questão '+(i+1)+' de '+sim.Q.length;
+  if(g.t==='m'&&(!g.opts||!lock))g.opts=shuf(g.o.map((t,k)=>({t,r:k===0})));
+  const full=g.t==='m'?g.q.replace('___',g.o[0]):g.s;
+  let h=`<div class="bar"><i style="width:${100*(i+(lock?1:0))/sim.Q.length}%"></i></div><div class="row"><span class="tag">${g.t==='m'?'Escolha a correta':'Monte a frase'}</span>${sim.red[i]?'<span class="tag">↻ Refazendo</span>':''}</div>`;
+  if(g.t==='m')h+=`<p class="q">${esc(g.q)}</p>`+g.opts.map((o,k)=>`<button class="opt ${lock?(o.r?'ok':(o.t===r.given?'no':'')):''}" data-o="${k}">${esc(o.t)}</button>`).join('');
+  else if(lock)h+=`<p class="q">Monte a frase.</p><div class="fb ${r.lok?'':'bad'}"><b>Sua frase:</b> ${esc(r.given)}</div>`;
+  else{ord={pool:shuf(g.s.split(' ').map((t,k)=>({t,i:k}))),ans:[]};h+=`<p class="q">Toque nas palavras na ordem certa.</p><div class="chips ans" id="ans"></div><div class="chips pool" id="pool" style="margin-top:10px"></div><div class="row"><span></span><button class="btn" data-act="chk">Verificar</button></div>`}
+  if(lock)h+=`<div class="fb ${r.lok?'':'bad'}"><b>${r.lok?(r.ok?'Isso mesmo!':'Agora sim!'):'Quase.'}</b> Frase correta: ${esc(full)}</div><div class="gram"><span class="tag">📘 ${esc(g.tp)}</span><p>${esc(g.e)}</p>${g.ex?`<p class="hint">Exemplo: <i>${esc(g.ex)}</i></p>`:''}</div>`;
+  h+=`<div class="row nav"><button class="btn ghost" data-act="bk" ${i?'':'disabled'}>← Voltar</button><button class="btn ghost" data-act="rf" ${lock?'':'disabled'}>↻ Refazer</button><button class="btn" data-act="nx" ${lock?'':'disabled'}>${i+1<sim.Q.length?'Próxima →':'Concluir →'}</button></div>`;
+  R.innerHTML=h;if(ord)drawOrd()}
+function drawOrd(){if(lock||!ord)return;$('#ans').innerHTML=ord.ans.map((c,k)=>`<button class="chip" data-a="${k}">${esc(c.t)}</button>`).join('');$('#pool').innerHTML=ord.pool.map((c,k)=>`<button class="chip" data-p="${k}">${esc(c.t)}</button>`).join('')}
+function answer(ok,given){const g=cur,i=sim.i;
+  if(!sim.res[i]){const b=S.box[g.id]||0,d=day();sim.res[i]={g,ok,given,lok:ok};d.done++;if(ok){d.ok++;S.box[g.id]=Math.min(b+1,4);S.due[g.id]=plus(INT[b])}else{S.box[g.id]=0;S.due[g.id]=plus(1)}save();head()}
+  else{sim.res[i].given=given;sim.res[i].lok=ok}
+  delete sim.red[i];showQ()}
+R.onclick=e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+  if(d.o!==undefined&&!lock){const o=cur.opts[+d.o];answer(o.r,o.t)}
+  else if(d.a!==undefined&&!lock&&ord){ord.pool.push(ord.ans.splice(+d.a,1)[0]);drawOrd()}
+  else if(d.p!==undefined&&!lock&&ord){ord.ans.push(ord.pool.splice(+d.p,1)[0]);drawOrd()}
+  else if(d.act==='chk'&&!lock&&ord&&!ord.pool.length){const x=ord.ans.map(c=>c.t).join(' ');answer(x===cur.s,x)}
+  else if(d.act==='nx'&&lock){sim.i++;next()}
+  else if(d.act==='bk'&&sim.i>0){sim.i--;showQ();window.scrollTo(0,0)}
+  else if(d.act==='rf'&&lock){sim.red[sim.i]=1;showQ()}
+  else if(d.act==='wbk'){clearInterval(tid);sim.i=sim.Q.length-1;showQ();window.scrollTo(0,0)}
+  else if(d.act==='rev'){sim.i=0;showQ();window.scrollTo(0,0)}
+  else if(d.act==='ex')leave();
+  else if(d.act==='fin')finish();
+  else if(d.tab)tab(d.tab);
+  else if(d.cp){navigator.clipboard&&navigator.clipboard.writeText(t.dataset.cp);const o=t.textContent;t.textContent='Copiado!';setTimeout(()=>t.textContent=o,800)}};
+R.onchange=e=>{if(e.target.dataset.k!==undefined){sim.essay.ck[e.target.dataset.k]=e.target.checked;$('#cks').textContent=Object.values(sim.essay.ck).filter(Boolean).length+' de '+CK.length}};
+
+/* REDAÇÃO */
+function showW(){const list=W.filter(w=>w.n===cfg.k),w=list[Math.floor(Math.random()*list.length)];sim.w=w;let s=w.m;
+  R.innerHTML=`<span class="tag">Tarefa ${w.n} · ${w.n===1?'E-mail':'Pesquisa de opinião'}</span><p class="q">${esc(w.p)}</p><div class="row"><span class="timer" id="tm">${w.m/60}:00</span><span id="wc" class="hint">0 palavras · meta 150 a 200</span></div><textarea id="tx" lang="en" spellcheck="true" placeholder="Write your answer here…"></textarea><div class="row">${sim.Q.length?'<button class="btn ghost" data-act="wbk">← Voltar às questões</button>':'<span></span>'}<button class="btn" data-act="fin">Finalizar e ver resultado</button></div>`;
+  $('#tx').oninput=()=>{const n=(($('#tx').value.match(/\S+/g))||[]).length;$('#wc').textContent=n+' palavras · meta 150 a 200';$('#wc').className=n>=150&&n<=200?'good':n>200?'warn':'hint'};
+  clearInterval(tid);tid=setInterval(()=>{s--;$('#tm').textContent=s>0?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Tempo!';if(s<=0)clearInterval(tid)},1000)}
+function finish(){clearInterval(tid);const t=$('#tx').value,n=(t.match(/\S+/g)||[]).length;sim.essay={p:sim.w.p,t,n,ck:{}};
+  if(n){S.drafts.unshift({d:ds(),p:sim.w.p,t,n});S.drafts=S.drafts.slice(0,30);day().words+=n;save();head()}showRes()}
+
+/* RESULTADO */
+function showRes(){const r=sim.res,ok=r.filter(x=>x.ok).length,p=r.length?Math.round(100*ok/r.length):null;sim.p=p;
+  R.innerHTML=`<div class="tabs">${[['r','Resumo'],['f','Frases'],['w','Redação'],['e','Erros'],['v','Evolução'],['p','Plano']].map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('')}</div><div id="tc"></div><div class="row"><button class="btn ghost" data-act="ex">← Voltar ao início</button>${sim.Q.length?'<button class="btn" data-act="rev">↻ Rever e refazer questões</button>':''}</div>`;tab('r')}
+function tab(k){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));const r=sim.res,p=sim.p,tc=$('#tc'),er=r.filter(x=>!x.ok);let h='';
+  if(k==='r'){const lv=p===null?'Sem frases neste simulado':p>=85?'No ritmo do CLB 9':p>=70?'Quase lá: continue a repetição':'Fase de construção: repita amanhã';
+    h=`<div class="cards"><div class="cd"><b>${p===null?'–':p+'%'}</b><span>acerto nas frases</span></div><div class="cd"><b>${r.length}</b><span>questões</span></div><div class="cd"><b>${sim.essay?sim.essay.n:'–'}</b><span>palavras na redação</span></div><div class="cd"><b>${er.length}</b><span>para revisar amanhã</span></div></div><p><b>${lv}.</b></p><p class="hint">Indicador de treino. Não é uma nota oficial do CELPIP.</p>`}
+  if(k==='f')h=r.length?r.map(x=>`<div class="it">${x.ok?'✅':'❌'} ${esc(x.g.t==='m'?x.g.q.replace('___',x.g.o[0]):x.g.s)}</div>`).join(''):'<p class="hint">Este simulado não teve frases.</p>';
+  if(k==='w'){const e=sim.essay;h=e?`<p class="hint">${esc(e.p)}</p><p style="white-space:pre-wrap">${esc(e.t)||'(vazio)'}</p><b>${e.n} palavras</b><span class="lb">Autoavaliação: <span id="cks">${Object.values(e.ck).filter(Boolean).length} de ${CK.length}</span></span>`+CK.map((c,i)=>`<label class="ck"><input type="checkbox" data-k="${i}" ${e.ck[i]?'checked':''}><span>${c}</span></label>`).join('')+`<span class="lb">Frases úteis</span>`+PH.map(([t,l])=>l.map(x=>`<button class="ph" data-cp="${esc(x)}">${esc(x)}</button>`).join('')).join(''):'<p class="hint">Este simulado não teve redação. Escolha "Redação" ou "Completo".</p>'}
+  if(k==='e')h=er.length?er.map(x=>`<div class="it"><b>${esc(x.g.t==='m'?x.g.q.replace('___',x.g.o[0]):x.g.s)}</b><br><span class="hint">Você: ${esc(x.given)}${x.g.e?'<br>'+esc(x.g.e):''}</span></div>`).join('')+'<p class="hint">Essas questões voltam amanhã.</p>':'<p>Nenhum erro. Ótimo!</p>';
+  if(k==='v'){const ds7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return[d,S.days[ds(d)]||{done:0,words:0}]});const mx=Math.max(1,...ds7.map(x=>x[1].done));
+    h='<p class="hint">Frases feitas nos últimos 7 dias</p><div class="ev">'+ds7.map(([d,v])=>`<div><i style="height:${100*v.done/mx}px"></i>${v.done}<br>${['D','S','T','Q','Q','S','S'][d.getDay()]}</div>`).join('')+'</div><p>Sequência atual: <b>'+streak()+' dias</b>.</p>'}
+  if(k==='p'){const dn=new Date();dn.setDate(dn.getDate()+1);const nd=G.filter(g=>S.due[g.id]&&S.due[g.id]<=plus(1)).length;
+    h=`<p><b>Amanhã:</b> ${nd} frases para revisar (15 min) + ${PLAN[dn.getDay()]} (25 min) + 5 min de revisão com o checklist.</p><p class="hint">Cada erro volta em 1, 2, 4, 8 e 16 dias. Uma vez por semana, reescreva um texto antigo, porque reescrever fixa a estrutura. A cada 2 semanas, faça um simulado oficial gratuito em celpip.ca.</p>`}
+  tc.innerHTML=h}
+
+/* ===== CONTAS ===== */
+/* Para contas reais, cole aqui a URL e a chave "anon" do seu projeto Supabase */
+const SB_URL='',SB_KEY='';
+const REC0=/type=recovery/.test(location.hash);
+const REAL=!!(SB_URL&&SB_KEY&&window.supabase);
+const sb=REAL?supabase.createClient(SB_URL,SB_KEY):null;
+const BACK=location.origin+location.pathname;
+const mk=u=>{const m=u.user_metadata||{};return{id:u.id,email:u.email,nome:m.nome||'Aluno',nasc:m.nasc||'',tel:m.tel||'',wa:!!u.phone_confirmed_at}};
+const hsh=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const DB=()=>{try{return JSON.parse(localStorage.getItem('clb9_demo'))||{users:{},s:null}}catch(e){return{users:{},s:null}}};
+const DW=d=>{try{localStorage.setItem('clb9_demo',JSON.stringify(d))}catch(e){}};
+let demoCode='',tt,pt;
+const newCode=()=>{demoCode=String(Math.floor(1e5+Math.random()*9e5));toast('Código de demonstração: '+demoCode)};
+const bad=m=>({message:m});
+const A=REAL?{
+ async session(){const{data}=await sb.auth.getSession();return data.session?mk(data.session.user):null},
+ async up(f){const{data,error}=await sb.auth.signUp({email:f.email,password:f.pw,options:{data:{nome:f.nome,nasc:f.nasc,tel:f.tel},emailRedirectTo:BACK}});if(error)throw error;return data.session?mk(data.user):null},
+ async in(e,p){const{data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)throw error;return mk(data.user)},
+ async out(){await sb.auth.signOut()},
+ async resetMail(e){const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:BACK});if(error)throw error},
+ async waSend(t){const{error}=await sb.auth.signInWithOtp({phone:t,options:{channel:'whatsapp',shouldCreateUser:false}});if(error)throw error},
+ async waCheck(t,c){const{data,error}=await sb.auth.verifyOtp({phone:t,token:c,type:'sms'});if(error)throw error;return mk(data.user)},
+ async newPw(p){const{error}=await sb.auth.updateUser({password:p});if(error)throw error},
+ async linkSend(t){const{error}=await sb.auth.updateUser({phone:t});if(error)throw error},
+ async linkCheck(t,c){const{error}=await sb.auth.verifyOtp({phone:t,token:c,type:'phone_change'});if(error)throw error},
+ async pull(){const{data}=await sb.from('progress').select('data').maybeSingle();return data&&data.data},
+ async push(s,uid){await sb.from('progress').upsert({user_id:uid,data:s})}
+}:{
+ async session(){const d=DB();return d.s&&d.users[d.s]||null},
+ async up(f){const d=DB();if(d.users[f.email])throw bad('already registered');d.users[f.email]={id:'d'+Date.now(),email:f.email,nome:f.nome,nasc:f.nasc,tel:f.tel,wa:false,h:await hsh(f.pw+f.email)};d.s=f.email;DW(d);return d.users[f.email]},
+ async in(e,p){const d=DB(),u=d.users[e];if(!u||u.h!==await hsh(p+e))throw bad('Invalid login');d.s=e;DW(d);return u},
+ async out(){const d=DB();d.s=null;DW(d)},
+ async resetMail(){toast('Demonstração: nenhum e-mail é enviado.')},
+ async waSend(t){if(!Object.values(DB().users).find(u=>u.tel===t))throw bad('Telefone não encontrado.');newCode()},
+ async waCheck(t,c){if(c!==demoCode)throw bad('Código inválido ou expirado.');const d=DB(),u=Object.values(d.users).find(x=>x.tel===t);d.s=u.email;DW(d);return u},
+ async newPw(p){const d=DB(),u=d.users[d.s];u.h=await hsh(p+u.email);DW(d)},
+ async linkSend(){newCode()},
+ async linkCheck(t,c){if(c!==demoCode)throw bad('Código inválido ou expirado.');const d=DB();d.users[d.s].wa=true;DW(d)},
+ async pull(){return null},async push(){}};
+const pushD=()=>{clearTimeout(pt);pt=setTimeout(()=>{A.push(S,UID).catch(()=>{})},1500)};
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,7000)}
+const errPt=m=>{m=String(m||'');return /invalid login/i.test(m)?'E-mail ou senha incorretos.':/not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos antes de entrar.':/already/i.test(m)?'Este e-mail já tem cadastro. Use Entrar.':/expired|is invalid/i.test(m)?'Código inválido ou expirado.':/rate limit|seconds/i.test(m)?'Muitas tentativas. Aguarde um minuto.':/same password|different from the old/i.test(m)?'Use uma senha diferente da atual.':m||'Algo deu errado. Tente de novo.'};
+const msg=(t,err)=>{const m=$('#am');if(m){m.textContent=t;m.className='msg'+(err?'':' ok')}};
+
+let rsm='e',wtel='',wstep=1;
+const F=(id,l,t,x)=>`<label class="lb" for="${id}">${l}</label><input class="in" id="${id}" type="${t||'text'}" ${x||''}>`;
+const PWS=()=>F('pw','Nova senha (mínimo 8 caracteres)','password','autocomplete="new-password"')+F('pw2','Confirmar nova senha','password','autocomplete="new-password"');
+function authView(t){let h='';
+ if(t==='in')h=F('em','E-mail','email','autocomplete="email"')+F('pw','Senha','password','autocomplete="current-password"')+'<button class="go" data-a="in">ENTRAR</button><button class="lnk" data-t="rs">Esqueci minha senha</button>';
+ if(t==='up')h=F('nome','Nome completo','text','autocomplete="name"')+F('nasc','Data de nascimento','date','max="'+ds()+'"')+F('em','E-mail','email','autocomplete="email"')+F('tel','Telefone celular (WhatsApp)','tel','placeholder="+55 21 99999-9999" autocomplete="tel"')+PWS()+'<button class="go" data-a="up">CRIAR CONTA</button>';
+ if(t==='rs'){h=`<div class="seg" style="margin-top:14px"><button data-rm="e" class="${rsm==='e'?'on':''}">Por e-mail</button><button data-rm="w" class="${rsm==='w'?'on':''}">Código no WhatsApp</button></div>`;
+  if(rsm==='e')h+=F('em','E-mail cadastrado','email')+'<button class="go" data-a="rse">ENVIAR LINK</button>';
+  else if(wstep===1)h+=F('tel','Celular cadastrado','tel','placeholder="+55 21 99999-9999"')+'<button class="go" data-a="rsw">ENVIAR CÓDIGO</button>';
+  else h+=`<p class="hint">Código de 6 dígitos enviado para ${esc(wtel)}.</p>`+F('cod','Código','text','inputmode="numeric" maxlength="6" autocomplete="one-time-code"')+PWS()+'<button class="go" data-a="rsc">CONFIRMAR E TROCAR SENHA</button>'}
+ if(t==='np')h='<h2>NOVA SENHA</h2>'+PWS()+'<button class="go" data-a="np">SALVAR NOVA SENHA</button>';
+ const tabs=t==='np'?'':'<div class="seg">'+[['in','Entrar'],['up','Cadastrar'],['rs','Redefinir']].map(([k,v])=>`<button data-t="${k}" class="${k===t?'on':''}">${v}</button>`).join('')+'</div>';
+ $('#auth').innerHTML=`<div class="pn">${tabs}${REAL?'':'<p class="note">Modo demonstração: as contas ficam só neste navegador e nenhum e-mail ou WhatsApp é enviado.</p>'}<div id="af">${h}</div><p class="msg" id="am"></p></div>`}
+const phone=x=>x.replace(/[\s().-]/g,'');
+$('#auth').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t){wstep=1;return authView(d.t)}
+ if(d.rm){rsm=d.rm;wstep=1;return authView('rs')}
+ if(!d.a)return;const v=id=>(($('#'+id)||{}).value||'');
+ const pwOk=()=>{if(v('pw').length<8)throw bad('A senha precisa de pelo menos 8 caracteres.');if(v('pw')!==v('pw2'))throw bad('As senhas não conferem.')};
+ b.disabled=true;
+ try{
+  if(d.a==='in')await login(await A.in(v('em').trim().toLowerCase(),v('pw')));
+  else if(d.a==='up'){const f={nome:v('nome').trim(),nasc:v('nasc'),email:v('em').trim().toLowerCase(),tel:phone(v('tel')),pw:v('pw')};
+   if(f.nome.length<3)throw bad('Informe seu nome completo.');
+   if(!f.nasc||f.nasc>ds())throw bad('Informe uma data de nascimento válida.');
+   if(!/^\S+@\S+\.\S+$/.test(f.email))throw bad('E-mail inválido.');
+   if(!/^\+\d{10,15}$/.test(f.tel))throw bad('Telefone em formato internacional, ex.: +5521999999999.');
+   pwOk();const u=await A.up(f);
+   if(u)await login(u);else{authView('in');msg('Enviamos um link de confirmação para '+f.email+'. Clique nele e depois entre.')}}
+  else if(d.a==='rse'){await A.resetMail(v('em').trim().toLowerCase());msg('Se esse e-mail tiver cadastro, o link de redefinição já foi enviado.')}
+  else if(d.a==='rsw'){wtel=phone(v('tel'));if(!/^\+\d{10,15}$/.test(wtel))throw bad('Use o formato +5521999999999.');await A.waSend(wtel);wstep=2;authView('rs')}
+  else if(d.a==='rsc'){if(!/^\d{6}$/.test(v('cod').trim()))throw bad('Digite os 6 dígitos do código.');pwOk();const u=await A.waCheck(wtel,v('cod').trim());await A.newPw(v('pw'));wstep=1;await login(u)}
+  else if(d.a==='np'){pwOk();await A.newPw(v('pw'));const u=await A.session();history.replaceState(null,'',BACK);await login(u)}
+ }catch(err){msg(errPt(err.message),1)}
+ b.disabled=false};
+
+async function login(u){if(UID===u.id&&!$('#app').hidden)return;USER=u;UID=u.id;let L=null,Rm=null;
+ try{L=JSON.parse(localStorage.getItem('clb9u_'+UID))}catch(e){}
+ try{Rm=await A.pull()}catch(e){}
+ S=Object.assign({box:{},due:{},days:{},drafts:[],th:'dark'},Rm||L||{});
+ if(!Rm&&L&&REAL)pushD();
+ $('#auth').hidden=true;$('#app').hidden=false;theme();head();empty();dwClose();window.scrollTo(0,0)}
+function gate(){$('#app').hidden=true;$('#auth').hidden=false;authView('in');head()}
+async function logout(){try{await A.out()}catch(e){}clearInterval(tid);USER=UID=null;S={box:{},due:{},days:{},drafts:[],th:S.th};gate();dwClose()}
+
+/* MENU lateral */
+let wl=false;
+const dwClose=()=>{$('#dw').hidden=true};
+function dwOpen(){const u=USER;
+ let h=`<div class="row" style="margin:0"><div><h3>${u?esc(u.nome):'Rota CLB 9'}</h3><small style="margin:0">${u?esc(u.email):'CENTRAL DE RECURSOS'}</small></div><button class="dl" data-d="x" style="width:auto;margin:0;padding:8px 14px">✕</button></div>`;
+ if(!u)h+='<small>ACESSO</small><button class="dl" data-d="in">Fazer login<span>Entrar na sua conta</span></button><button class="dl" data-d="up">Cadastrar<span>Criar um novo perfil</span></button><button class="dl" data-d="rs">Redefinir senha<span>Por e-mail ou código no WhatsApp</span></button>';
+ else{h+=`<small>MEU PERFIL</small><p style="margin:0;font-size:.92rem">Nascimento: ${esc(u.nasc||'–')}<br>Celular: ${esc(u.tel||'–')} ${u.wa?'✔ verificado':''}</p><small>MINHA CONTA</small>`;
+  if(!u.wa&&u.tel)h+=wl?'<input class="in" id="wcode" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos"><button class="dl" data-d="wv">Confirmar código</button>':'<button class="dl" data-d="wl">Verificar WhatsApp<span>Habilita a redefinição por código</span></button>';
+  h+='<button class="dl" data-d="pw">Redefinir senha<span>Envia link por e-mail</span></button><button class="dl gold" data-d="out">Desconectar usuário<span>Encerrar sessão</span></button>'}
+ $('#dp').innerHTML=h;$('#dw').hidden=false}
+$('#pill').onclick=()=>{wl=false;dwOpen()};
+$('#dw').onclick=async e=>{if(e.target.id==='dw')return dwClose();const b=e.target.closest('button');if(!b)return;const k=b.dataset.d;
+ try{
+  if(k==='x')dwClose();
+  else if(k==='in'||k==='up'||k==='rs'){dwClose();wstep=1;authView(k)}
+  else if(k==='out')await logout();
+  else if(k==='pw'){await A.resetMail(USER.email);toast('Enviamos o link de redefinição para '+USER.email)}
+  else if(k==='wl'){await A.linkSend(USER.tel);wl=true;dwOpen()}
+  else if(k==='wv'){await A.linkCheck(USER.tel,$('#wcode').value.trim());USER.wa=true;wl=false;dwOpen();toast('WhatsApp verificado.')}
+ }catch(err){toast(errPt(err.message))}};
+
+(async()=>{let u=null;try{u=await A.session()}catch(e){}
+ if(REC0&&u){USER=u;$('#app').hidden=true;$('#auth').hidden=false;authView('np')}
+ else if(u)await login(u);else gate();
+ if(REAL)sb.auth.onAuthStateChange((ev,ss)=>{if(ev==='PASSWORD_RECOVERY'&&ss){USER=mk(ss.user);$('#app').hidden=true;$('#auth').hidden=false;authView('np')}else if(ev==='SIGNED_IN'&&ss&&!UID&&!REC0)login(mk(ss.user))})})();
+</script>
+</body>
+</html>
